@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: flask-talep-sistemi
+    env: python
+    buildCommand: ""
+    startCommand: gunicorn app:app
+    envVars:
+      - key: DB_HOST
+        value: <Render PostgreSQL host>
+      - key: DB_NAME
+        value: <Veritabanı adı>
+      - key: DB_USER
+        value: <Kullanıcı adı>
+      - key: DB_PASSWORD
+        value: <Şifre>

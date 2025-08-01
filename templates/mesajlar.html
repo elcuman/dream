@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Mesajlar{% endblock %}
+{% block content %}
+<h2>Mesajlar</h2>
+<form method="post" class="mb-4">
+    <label for="alici" class="form-label">Mesaj Gönderilecek Kişi</label>
+    <select name="alici" id="alici" class="form-select mb-2" required>
+        <option value="" disabled selected>Seçiniz</option>
+        {% for k in kullanicilar %}
+            <option value="{{ k[0] }}">{{ k[0] }}</option>
+        {% endfor %}
+    </select>
+    <textarea name="mesaj" class="form-control mb-2" placeholder="Mesajınızı yazın..." required></textarea>
+    <button class="btn btn-primary">Gönder</button>
+</form>
+
+<h3>Mesaj Geçmişi</h3>
+<ul class="list-group">
+    {% for m in mesajlar %}
+        <li class="list-group-item">
+            <strong>{{ m[1] }}</strong> → <strong>{{ m[2] }}</strong>
+            <small class="text-muted">{{ m[4] }}</small><br>
+            {{ m[3] }}
+        </li>
+    {% else %}
+        <li class="list-group-item">Henüz mesaj yok.</li>
+    {% endfor %}
+</ul>
+
+<a href="{{ url_for('user_home') }}" class="btn btn-secondary mt-3">Geri Dön</a>
+{% endblock %}

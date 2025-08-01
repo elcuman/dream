@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Talep Detayı{% endblock %}
+{% block content %}
+<h2>Talep Detayı</h2>
+<div class="card mb-4">
+    <div class="card-header">
+        <strong>Talep ID:</strong> {{ talep[0] }} |
+        <strong>Kullanıcı:</strong> {{ talep[1] }} |
+        <strong>Tip:</strong> {{ talep[5] }} |
+        <strong>Tarih:</strong> {{ talep[4] }}
+    </div>
+    <div class="card-body">
+        <p><strong>Talep Metni:</strong></p>
+        <p>{{ talep[2] }}</p>
+        <p><strong>Telefon:</strong> {{ talep[3] }}</p>
+    </div>
+</div>
+
+<h4>Yorumlar / Mesajlar</h4>
+<ul class="list-group mb-3">
+    {% for m in mesajlar %}
+        <li class="list-group-item">
+            <strong>{{ m[2] }}</strong> <small class="text-muted">{{ m[4] }}</small><br>
+            {{ m[3] }}
+        </li>
+    {% else %}
+        <li class="list-group-item">Henüz yorum yok.</li>
+    {% endfor %}
+</ul>
+
+<form method="post">
+    <textarea name="mesaj" class="form-control mb-3" placeholder="Yorumunuzu yazın..." required></textarea>
+    <button class="btn btn-primary">Gönder</button>
+</form>
+
+<a href="{{ url_for('tum_talepler') }}" class="btn btn-secondary mt-3">Geri Dön</a>
+{% endblock %}

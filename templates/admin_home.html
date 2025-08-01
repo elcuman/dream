@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Admin Paneli{% endblock %}
+{% block content %}
+<h2>Admin Paneli</h2>
+
+<h4>Alım Talepleri</h4>
+<table class="table table-bordered table-striped mb-4">
+    <thead class="table-success">
+        <tr>
+            <th>ID</th>
+            <th>Kullanıcı</th>
+            <th>Talep Metni</th>
+            <th>Telefon</th>
+            <th>Tarih</th>
+            <th>İşlem</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for t in alim_talepler %}
+        <tr>
+            <td>{{ t[0] }}</td>
+            <td>{{ t[1] }}</td>
+            <td>{{ t[2] }}</td>
+            <td>{{ t[3] }}</td>
+            <td>{{ t[4] }}</td>
+            <td>
+                <a href="{{ url_for('talep_detay', talep_id=t[0]) }}" class="btn btn-info btn-sm">Detay</a>
+                <form method="post" action="{{ url_for('talep_sil', talep_id=t[0]) }}" style="display:inline-block" onsubmit="return confirm('Talebi silmek istediğinize emin misiniz?');">
+                    <button type="submit" class="btn btn-danger btn-sm">Sil</button>
+                </form>
+            </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6" class="text-center">Alım talebi bulunamadı.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<h4>Satım Talepleri</h4>
+<table class="table table-bordered table-striped">
+    <thead class="table-warning">
+        <tr>
+            <th>ID</th>
+            <th>Kullanıcı</th>
+            <th>Talep Metni</th>
+            <th>Telefon</th>
+            <th>Tarih</th>
+            <th>İşlem</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for t in satim_talepler %}
+        <tr>
+            <td>{{ t[0] }}</td>
+            <td>{{ t[1] }}</td>
+            <td>{{ t[2] }}</td>
+            <td>{{ t[3] }}</td>
+            <td>{{ t[4] }}</td>
+            <td>
+                <a href="{{ url_for('talep_detay', talep_id=t[0]) }}" class="btn btn-info btn-sm">Detay</a>
+                <form method="post" action="{{ url_for('talep_sil', talep_id=t[0]) }}" style="display:inline-block" onsubmit="return confirm('Talebi silmek istediğinize emin misiniz?');">
+                    <button type="submit" class="btn btn-danger btn-sm">Sil</button>
+                </form>
+            </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6" class="text-center">Satım talebi bulunamadı.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Kullanıcı Paneli{% endblock %}
+{% block content %}
+<h2>Kullanıcı Paneli</h2>
+<p>Hoşgeldin, {{ username }}!</p>
+<div class="mb-3">
+    <a href="{{ url_for('alim_talep') }}" class="btn btn-success me-2">Alım Talebi Oluştur</a>
+    <a href="{{ url_for('satim_talep') }}" class="btn btn-warning">Satım Talebi Oluştur</a>
+</div>
+<p><a href="{{ url_for('tum_talepler') }}" class="btn btn-info">Tüm Talepleri Görüntüle</a></p>
+{% endblock %}

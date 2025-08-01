@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Yeni Talep Oluştur</h2>
+<form method="post">
+    <textarea name="talep_metni" class="form-control mb-2" placeholder="Talebinizi yazın..." required></textarea>
+    <input name="telefon" type="tel" class="form-control mb-2" placeholder="Telefon Numaranız" required>
+    <select name="talep_tipi" class="form-control mb-3" required>
+        <option value="">Talep Tipi Seçin</option>
+        <option value="alım">Alım</option>
+        <option value="satım">Satım</option>
+    </select>
+    <button class="btn btn-primary">Gönder</button>
+</form>
+{% endblock %}

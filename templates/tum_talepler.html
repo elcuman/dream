@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Tüm Talepler{% endblock %}
+{% block content %}
+<h2>Tüm Talepler</h2>
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>Talep Tipi</th>
+            <th>Kullanıcı</th>
+            <th>Talep Metni</th>
+            <th>Telefon</th>
+            <th>Tarih</th>
+            <th>Detay</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for talep in talepler %}
+        <tr>
+            <td>{{ talep[5] }}</td>
+            <td>{{ talep[1] }}</td>
+            <td>{{ talep[2][:30] ~ ("..." if talep[2]|length > 30 else "") }}</td>
+            <td>{{ talep[3] }}</td>
+            <td>{{ talep[4] }}</td>
+            <td><a href="{{ url_for('talep_detay', talep_id=talep[0]) }}" class="btn btn-sm btn-info">Detay</a></td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6" class="text-center">Hiç talep bulunamadı.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+<a href="{{ url_for('user_home') }}" class="btn btn-secondary">Geri Dön</a>
+{% endblock %}

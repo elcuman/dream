@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Kayıt Ol{% endblock %}
+{% block content %}
+<h2>Kayıt Ol</h2>
+<form method="post">
+    <input name="username" placeholder="Kullanıcı Adı" class="form-control mb-2" required>
+    <input name="password" type="password" placeholder="Şifre" class="form-control mb-3" required>
+    <button class="btn btn-success">Kayıt Ol</button>
+</form>
+<p><a href="{{ url_for('login') }}">Zaten üye misiniz? Giriş yap</a></p>
+{% endblock %}
